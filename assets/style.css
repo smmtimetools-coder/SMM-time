@@ -607,3 +607,7 @@ a.tile--team:hover .team-chips i{background:var(--accent);color:var(--ink)}
 @media (max-width:1000px){.fit{grid-template-columns:1fr}}
 @media (max-width:760px){.pain-list{grid-template-columns:1fr}}
 .team-mid{display:flex;justify-content:center;margin-top:max(20px, calc(44 * var(--u)))}.team-mid .btn{text-transform:none;font-size:max(16px, calc(30 * var(--u)));padding:.55em 1.1em}
+.fit--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fit-card--both a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1000px){.fit--2{grid-template-columns:1fr}}
+.page[data-page=reels] .team-gets li{font-size:var(--f-small)}
