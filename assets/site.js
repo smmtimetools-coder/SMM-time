@@ -156,7 +156,11 @@
       letter='Ім’я: '+name+'\nЕмейл: '+mail+(svc?'\nПослуга: '+svc:'')+(msg?'\n\n'+msg:'');
       if(form._honey&&form._honey.value){form.hidden=true;ok.hidden=false;return}
       var label=btn.textContent;btn.disabled=true;btn.textContent='Надсилаємо…';
-      fetch(LEAD_ENDPOINT,{method:'POST',body:new URLSearchParams({name:name,email:mail,service:svc,msg:msg,page:location.href,k:String(Math.floor(Date.now()/1000))})})
+      var k=String(Math.floor(Date.now()/1000)),te=new TextEncoder();
+      crypto.subtle.importKey('raw',te.encode('c8e8a5b6a41fdfab64db1a66'),{name:'HMAC',hash:'SHA-256'},false,['sign'])
+      .then(function(ck){return crypto.subtle.sign('HMAC',ck,te.encode(k))})
+      .then(function(b){var s=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');
+        return fetch(LEAD_ENDPOINT,{method:'POST',body:new URLSearchParams({name:name,email:mail,service:svc,msg:msg,page:location.href,k:k,s:s})})})
       .then(function(r){
         if(r.ok){form.reset();form.hidden=true;ok.hidden=false}
         else throw new Error('not sent');
