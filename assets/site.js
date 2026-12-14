@@ -1,5 +1,9 @@
 (function(){
   var T0=Date.now();
+  if(/(^|\.)smm-time\.com$/.test(location.hostname)){
+    window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+    var cs=document.createElement('script');cs.async=1;cs.src='https://www.clarity.ms/tag/zsxsypp1q6';document.head.appendChild(cs);
+  }
   var ROOT=document.documentElement.getAttribute("data-root")||"";
   var ROUTES={"home": "", "services": "poslugy/", "smm": "poslugy/kompleksnyi-smm/", "target": "poslugy/tarhetovana-reklama/", "mascot": "poslugy/brend-maskot/", "audit": "poslugy/smm-audyt/", "education": "poslugy/navchannia-ta-konsultatsii/", "expertise": "poslugy/rozpakuvannia-ekspertnosti/", "team": "poslugy/ai-smm-komanda/", "reels": "poslugy/plahin-montazhu-reels/", "cases": "kejsy/", "okpsy": "kejsy/okpsy-pharma/", "dyvys": "kejsy/dyvys-ukrainske/", "minka": "kejsy/minka-beauty/", "evi": "kejsy/evi/", "karabas": "kejsy/karabas/", "opera": "kejsy/kyivska-opera/", "philharmonic": "kejsy/natsionalna-filarmoniia/", "khpi": "kejsy/khpi/", "dnipro": "kejsy/dnipro-biudzhet-uchasti/", "toys": "kejsy/insta-mahazyn-ihrashok/", "telelikar": "kejsy/telelikar/", "cheese": "kejsy/syrni-tsukerky/", "mascots": "kejsy/maskoty-minka-okpsy/", "badik": "kejsy/maskot-badyk/", "symphony": "kejsy/symphony-rock-suknia/", "contacts": "kontakty/"};
   function url(id){return (ROOT+(ROUTES[id]||""))||"./"}
