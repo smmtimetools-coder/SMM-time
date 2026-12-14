@@ -86,10 +86,10 @@
       return '<a class="tile tile--ai" href="'+url('mascot')+'"><span class="ai-bg"></span><img class="ai-mascot" src="'+ROOT+'img/mascot_lesia.webp?v=2" alt="" aria-hidden="true"><span class="ai-list" aria-hidden="true">концепт · пози · емоції · анімація</span><svg class="frame" aria-hidden="true"><path/></svg><span class="lbl">AI-персонажі (маскот)<span class="soon">нове</span></span></a>';
     }
     function teamTile(){
-      return '<a class="tile tile--wide tile--ai tile--team" href="'+url('team')+'"><span class="ai-bg"></span><span class="team-chips" aria-hidden="true"><i>стратег</i><i>маркетолог</i><i>копірайтер</i><i>дизайнер</i></span><span class="ai-list" aria-hidden="true">команда в одному Claude, налаштована під вас</span><svg class="frame" aria-hidden="true"><path/></svg><span class="lbl">своя AI SMM-команда<span class="soon">нове</span></span></a>';
+      return '<a class="tile tile--ai tile--team" href="'+url('team')+'"><span class="ai-bg"></span><span class="team-chips" aria-hidden="true"><i>стратег</i><i>маркетолог</i><i>копірайтер</i><i>дизайнер</i></span><span class="ai-list" aria-hidden="true">команда в одному Claude, налаштована під вас</span><svg class="frame" aria-hidden="true"><path/></svg><span class="lbl">своя AI SMM-команда<span class="soon">нове</span></span></a>';
     }
     function reelsTile(){
-      return '<a class="tile tile--wide tile--ai tile--team tile--reels" href="'+url('reels')+'"><span class="ai-bg"></span><span class="team-chips" aria-hidden="true"><i>монтаж</i><i>субтитри</i><i>ефекти</i><i>сторіс</i></span><span class="ai-list" aria-hidden="true">готовий Reels з вашого сирого відео</span><svg class="frame" aria-hidden="true"><path/></svg><span class="lbl">плагін монтажу Reels<span class="soon">нове</span></span></a>';
+      return '<a class="tile tile--ai tile--team tile--reels" href="'+url('reels')+'"><span class="ai-bg"></span><span class="team-chips" aria-hidden="true"><i>монтаж</i><i>субтитри</i><i>ефекти</i><i>сторіс</i></span><span class="ai-list" aria-hidden="true">готовий Reels з вашого сирого відео</span><svg class="frame" aria-hidden="true"><path/></svg><span class="lbl">плагін монтажу Reels<span class="soon">нове</span></span></a>';
     }
     return '<div class="svc-grid">'+tile('smm','svcp_smm','комплексний smm з AI',false,'50% 62%')+tile('target','svcp_target','таргетована реклама з AI',false,'50% 45%')+
       mascotTile()+tile('audit','svcp_audit','AI-аудит соцмереж',false,'50% 48%')+

@@ -619,3 +619,9 @@ a.tile--team:hover .team-chips i{background:var(--accent);color:var(--ink)}
 .fx-txt ul{list-style:none;padding:0;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 .fx-txt li{padding:.4em .9em;border-radius:99px;border:2px solid var(--accent);color:var(--accent);font-weight:700;font-size:var(--f-small)}
 @media (max-width:760px){.fx-demo{grid-template-columns:1fr;justify-items:center;text-align:center}.fx-txt ul{justify-content:center}}
+/* AI-team & Reels tiles side by side */
+.tile--team .team-chips{left:max(10px, calc(32 * var(--u)));right:auto;top:44%;transform:translateY(-50%);justify-content:flex-start;max-width:88%;gap:max(5px, calc(10 * var(--u)))}
+.tile--team .team-chips i{font-size:max(11px, calc(18 * var(--u)))}
+.tile--team .ai-list{max-width:88%}
+.tile--team .ai-bg{background:radial-gradient(60% 120% at 85% 50%,rgba(249,178,51,.24),transparent 70%),var(--noise),var(--ink)}
+.tile--team .team-chips{top:max(48px, calc(118 * var(--u)));transform:none}
