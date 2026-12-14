@@ -156,7 +156,7 @@
       letter='Ім’я: '+name+'\nЕмейл: '+mail+(svc?'\nПослуга: '+svc:'')+(msg?'\n\n'+msg:'');
       if(form._honey&&form._honey.value){form.hidden=true;ok.hidden=false;return}
       var label=btn.textContent;btn.disabled=true;btn.textContent='Надсилаємо…';
-      fetch(LEAD_ENDPOINT,{method:'POST',body:new URLSearchParams({name:name,email:mail,service:svc,msg:msg,page:location.href})})
+      fetch(LEAD_ENDPOINT,{method:'POST',body:new URLSearchParams({name:name,email:mail,service:svc,msg:msg,page:location.href,k:String(Math.floor(Date.now()/1000))})})
       .then(function(r){
         if(r.ok){form.reset();form.hidden=true;ok.hidden=false}
         else throw new Error('not sent');
