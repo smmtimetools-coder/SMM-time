@@ -1,5 +1,22 @@
 (function(){
   var T0=Date.now();
+  var GA_ID='G-Z5HHQS0VKJ';
+  if(/(^|\.)smm-time\.com$/.test(location.hostname)){
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());gtag('config',GA_ID);
+    var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(gs);
+  }
+  function track(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-pop'))return;
+    var h=a.getAttribute('href')||'',txt=(a.textContent||'').trim().slice(0,80);
+    if(/t\.me\/aismmkomanda_bot/i.test(h))track('buy_click',{product:'Своя AI SMM-команда',button_text:txt});
+    else if(a.closest('[data-page=reels]')&&/хочу плагін/i.test(txt))track('buy_click',{product:'Плагін монтажу Reels',button_text:txt});
+    else if(/t\.me\//i.test(h))track('contact_click',{method:'telegram',link_url:h});
+    else if(/instagram\.com/i.test(h))track('contact_click',{method:'instagram',link_url:h});
+    else if(/^mailto:/i.test(h))track('contact_click',{method:'email'});
+    else if(/^tel:/i.test(h))track('contact_click',{method:'phone'});
+  },true);
   if(/(^|\.)smm-time\.com$/.test(location.hostname)){
     window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
     var cs=document.createElement('script');cs.async=1;cs.src='https://www.clarity.ms/tag/zsxsypp1q6';document.head.appendChild(cs);
@@ -166,7 +183,7 @@
       .then(function(b){var s=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');
         return fetch(LEAD_ENDPOINT,{method:'POST',body:new URLSearchParams({name:name,email:mail,service:svc,msg:msg,page:location.href,k:k,s:s})})})
       .then(function(r){
-        if(r.ok){form.reset();form.hidden=true;ok.hidden=false}
+        if(r.ok){track('generate_lead',{service:svc||'—',form_location:form.closest('#pop')?'popup':'page'});form.reset();form.hidden=true;ok.hidden=false}
         else throw new Error('not sent');
       }).catch(function(){
         sent.querySelector('.s-mail').href='mailto:'+LEAD_EMAIL+'?subject='+encodeURIComponent('Заявка з сайту SMM TIME'+(svc?' — '+svc:''))+'&body='+encodeURIComponent(letter);
@@ -211,7 +228,7 @@
   function closePop(){pop.hidden=true;document.documentElement.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-pop]');
-    if(t){e.preventDefault();openPop(t.dataset.pop);return}
+    if(t){e.preventDefault();track('form_open',{service:t.dataset.pop||'—',button_text:(t.textContent||'').trim().slice(0,80)});openPop(t.dataset.pop);return}
     if(e.target.closest('[data-close]'))closePop();
   },true);
   document.addEventListener('keydown',function(e){
