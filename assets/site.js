@@ -10,7 +10,8 @@
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-pop'))return;
     var h=a.getAttribute('href')||'',txt=(a.textContent||'').trim().slice(0,80);
-    if(/t\.me\/aismmkomanda_bot/i.test(h))track('buy_click',{product:'Своя AI SMM-команда',button_text:txt});
+    if(/aismmkomanda_bot\?start=reels/i.test(h))track('buy_click',{product:'Плагін монтажу Reels',button_text:txt});
+    else if(/t\.me\/aismmkomanda_bot/i.test(h))track('buy_click',{product:'Своя AI SMM-команда',button_text:txt});
     else if(a.closest('[data-page=reels]')&&/хочу плагін/i.test(txt))track('buy_click',{product:'Плагін монтажу Reels',button_text:txt});
     else if(/t\.me\//i.test(h))track('contact_click',{method:'telegram',link_url:h});
     else if(/instagram\.com/i.test(h))track('contact_click',{method:'instagram',link_url:h});
