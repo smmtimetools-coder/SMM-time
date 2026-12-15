@@ -94,7 +94,7 @@
     }
     return '<div class="svc-grid">'+tile('smm','svcp_smm','комплексний smm з AI',false,'50% 62%')+tile('target','svcp_target','таргетована реклама з AI',false,'50% 45%')+
       mascotTile()+tile('audit','svcp_audit','AI-аудит соцмереж',false,'50% 48%')+
-      tile('education','svcp_edu','навчання: AI для SMM-команди',false,'50% 55%')+tile('expertise','svcp_expert','розпакування експертності з AI',false,'50% 30%')+teamTile()+reelsTile()+'</div>';
+      tile('education','svcp_edu','навчання: AI для SMM-команди',false,'50% 55%')+tile('expertise','svcp_expert','розпакування експертності з AI',false,'50% 30%')+tile('team','svcp_team','своя AI SMM-команда<span class="soon">нове</span>',false,'50% 28%')+tile('reels','svcp_reels','плагін монтажу Reels<span class="soon">нове</span>',false,'50% 36%')+'</div>';
   }
 
 
